@@ -1,0 +1,42 @@
+<div class="search-container">
+	<input type="text" placeholder="Wpisz nazwę użytkownika GitHub..." [(ngModel)]="username" />
+	<button (click)="fetchRepositories()">Szukaj</button>
+</div>
+
+@if (loading) {
+	<div class="loading-spinner">Ładowanie...</div>
+}
+
+@if (error) {
+	<div class="error-message">
+		{{ error }}
+	</div>
+}
+
+@if (!loading && !error) {
+	@for (repo of repositories; track repo.repositoryName) {
+		<ul class="repo-list">
+			<li class="repo-item">
+				<h3>
+					<a
+						href="{{ 'https://github.com/' + repo.ownerLogin + '/' + repo.repositoryName }}"
+						target="_blank"
+					>
+						{{ repo.repositoryName }}
+					</a>
+				</h3>
+				<p>Owner: {{ repo.ownerLogin }}</p>
+				<h4>Branches:</h4>
+				<ul>
+					@for (branch of repo.branches; track branch.lastCommitSha) {
+						<li>
+							<span>{{ branch.name }}</span> (SHA: {{ branch.lastCommitSha | slice : 0 : 7 }})
+						</li>
+					}
+				</ul>
+			</li>
+		</ul>
+	} @empty {
+		<p>Wpisz nazwę użytkownika, aby wyszukać repozytoria. </p>
+	}
+}

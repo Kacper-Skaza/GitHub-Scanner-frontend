@@ -1,0 +1,99 @@
+:host {
+	display: block;
+	max-width: 800px;
+	margin: 2rem auto;
+	padding: 1rem;
+	font-family: 'Arial', sans-serif;
+}
+
+/* Search user */
+.search-container {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 2rem;
+}
+
+.search-container input {
+	flex-grow: 1;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+}
+
+.search-container button {
+	padding: 10px 15px;
+	background-color: #007bff;
+	color: white;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+}
+
+.search-container button:hover {
+	background-color: #0056b3;
+}
+
+/* Loading and errors */
+.loading-spinner,
+.error-message {
+	text-align: center;
+	font-weight: bold;
+	padding: 1rem;
+	border-radius: 8px;
+	margin-bottom: 1rem;
+}
+
+.loading-spinner {
+	color: #007bff;
+	background-color: #e9f5ff;
+}
+
+.error-message {
+	color: #dc3545;
+	background-color: #f8d7da;
+	border: 1px solid #dc3545;
+}
+
+/* Repository list */
+.repo-list {
+	list-style: none;
+	padding: 0;
+}
+
+.repo-item {
+	border: 1px solid #ccc;
+	border-radius: 8px;
+	margin-bottom: 1rem;
+	padding: 1rem;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.repo-item h3 {
+	margin: 0 0 0.5rem 0;
+}
+
+.repo-item h3 a {
+	color: #007bff;
+	text-decoration: none;
+	font-size: 1.25rem;
+}
+
+.repo-item h3 a:hover {
+	text-decoration: underline;
+}
+
+.repo-item h4 {
+	margin: 1rem 0 0.5rem 0;
+}
+
+.branch-list {
+	list-style-type: none;
+	padding: 0;
+	margin: 0.5rem 0 0 0;
+}
+
+.branch-name {
+	font-weight: bold;
+}
