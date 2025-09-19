@@ -3,7 +3,7 @@
 	"version": 1,
 	"newProjectRoot": "projects",
 	"projects": {
-		"GitHub Scanner": {
+		"github-scanner": {
 			"projectType": "application",
 			"schematics": {},
 			"root": "",
@@ -52,10 +52,10 @@
 					"builder": "@angular/build:dev-server",
 					"configurations": {
 						"production": {
-							"buildTarget": "GitHub Scanner:build:production"
+							"buildTarget": "github-scanner:build:production"
 						},
 						"development": {
-							"buildTarget": "GitHub Scanner:build:development"
+							"buildTarget": "github-scanner:build:development"
 						}
 					},
 					"defaultConfiguration": "development"

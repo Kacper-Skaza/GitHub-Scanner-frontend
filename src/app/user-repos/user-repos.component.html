@@ -1,10 +1,10 @@
 <div class="search-container">
-	<input type="text" placeholder="Wpisz nazwę użytkownika GitHub..." [(ngModel)]="username" />
-	<button (click)="fetchRepositories()">Szukaj</button>
+	<input type="text" placeholder="Enter GitHub username..." [(ngModel)]="username" />
+	<button (click)="fetchRepositories()">Search</button>
 </div>
 
 @if (loading) {
-	<div class="loading-spinner">Ładowanie...</div>
+	<div class="loading-spinner">Loading...</div>
 }
 
 @if (error) {
@@ -37,6 +37,6 @@
 			</li>
 		</ul>
 	} @empty {
-		<p>Wpisz nazwę użytkownika, aby wyszukać repozytoria. </p>
+		<p>This user has no public repositories :(</p>
 	}
 }

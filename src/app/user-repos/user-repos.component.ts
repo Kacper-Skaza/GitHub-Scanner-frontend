@@ -19,11 +19,13 @@ export class UserReposComponent implements OnInit {
 
 	constructor(private githubService: GithubApiService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.fetchRepositories();
+	}
 
 	fetchRepositories(): void {
 		if (!this.username) {
-			this.error = 'Wpisz nazwę użytkownika, aby wyszukać repozytoria.';
+			this.error = 'Enter username to search for repositories.';
 			return;
 		}
 
@@ -35,7 +37,7 @@ export class UserReposComponent implements OnInit {
 				this.loading = false;
 			},
 			error: (err) => {
-				this.error = 'Nie udało się pobrać repozytoriów. Sprawdź nazwę użytkownika.';
+				this.error = 'Failed to load repositories. Please check given username.';
 				this.loading = false;
 				console.error(err);
 			},
